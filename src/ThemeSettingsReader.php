@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\decoupled_settings;
 
+use Drupal\Component\Utility\DeprecationHelper;
+use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 
@@ -97,7 +99,7 @@ final readonly class ThemeSettingsReader {
     // must stay a function call. Rector's ReplaceThemeGetSettingRector is
     // skipped for exactly this reason.
     // @phpstan-ignore-next-line Deprecated on 11.3, required below it.
-    return theme_get_setting('', $theme);
+    return DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.3.0', fn() => \Drupal::service(ThemeSettingsProvider::class)->getSetting('', $theme), fn() => theme_get_setting('', $theme));
   }
 
   /**
