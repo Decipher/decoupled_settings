@@ -22,3 +22,7 @@ services:
     public: false
     tags:
       - { name: page_cache_request_policy }
+
+  Drupal\decoupled_settings\Hook\DecoupledSettingsHooks:
+    class: Drupal\decoupled_settings\Hook\DecoupledSettingsHooks
+    autowire: true
