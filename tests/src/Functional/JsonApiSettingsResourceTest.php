@@ -10,6 +10,8 @@ use Behat\Mink\Driver\BrowserKitDriver;
 use Drupal\Tests\BrowserTestBase;
 use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the JSON:API settings resource over real HTTP.
@@ -23,6 +25,8 @@ use Drupal\user\RoleInterface;
  * @covers \Drupal\decoupled_settings\Resource\SettingsResource
  * @covers \Drupal\decoupled_settings\PageCache\DenyOnConsumerHeader
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class JsonApiSettingsResourceTest extends BrowserTestBase {
 
   /**

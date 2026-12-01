@@ -22,4 +22,17 @@ include:
 ################
 variables:
   _SHOW_ENVIRONMENT_VARIABLES: "1"
+  # Test against Drupal 12 on every push and merge request, not on a click.
+  OPT_IN_TEST_NEXT_MAJOR: 1
+  _AUTORUN_NEXT_MAJOR: 'push-and-mr'
+  # These dependencies do not declare Drupal 12 support yet. The next major
+  # jobs install them anyway.
+  _LENIENT_ALLOW_LIST: 'consumers,jsonapi_resources,simple_oauth'
   _PHPUNIT_EXTRA: '--no-coverage --configuration=phpunit.gitlab-ci.xml'
+
+# Consumers 1.24 is a fatal error on Drupal 12: its list builder misses the
+# cacheability parameter of getOperations(). Patch it for the next major jobs
+# until a release includes https://www.drupal.org/i/3592591.
+composer (next major):
+  variables:
+    _COMPOSER_PATCHES_FILE: composer.patches.next-major.json
