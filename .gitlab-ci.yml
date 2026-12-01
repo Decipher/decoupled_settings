@@ -22,6 +22,12 @@ include:
 ################
 variables:
   _SHOW_ENVIRONMENT_VARIABLES: "1"
+  # Test against Drupal 12 on every push and merge request, not on a click.
+  OPT_IN_TEST_NEXT_MAJOR: 1
+  _AUTORUN_NEXT_MAJOR: 'push-and-mr'
+  # These dependencies do not declare Drupal 12 support yet. The next major
+  # jobs install them anyway.
+  _LENIENT_ALLOW_LIST: 'consumers,jsonapi_resources,simple_oauth'
   # The phpunit binary (_PHPUNIT_CONCURRENT: 0) loads phpunit.xml from the
   # project root. That file is the scaffold config for local and GitHub runs.
   # This flag points the binary at the DrupalCI config instead.
@@ -30,3 +36,10 @@ variables:
   # config and needs no extra options. The '-' stops the template copying
   # _PHPUNIT_EXTRA into this variable.
   _RUNTESTS_EXTRA: '-'
+
+# Consumers 1.24 is a fatal error on Drupal 12: its list builder misses the
+# cacheability parameter of getOperations(). Patch it for the next major jobs
+# until a release includes https://www.drupal.org/i/3592591.
+composer (next major):
+  variables:
+    _COMPOSER_PATCHES_FILE: composer.patches.next-major.json

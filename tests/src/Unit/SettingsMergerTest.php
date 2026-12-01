@@ -6,6 +6,8 @@ namespace Drupal\Tests\decoupled_settings\Unit;
 
 use Drupal\decoupled_settings\SettingsMerger;
 use Drupal\Tests\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests the merge of consumer overrides over global values.
@@ -16,6 +18,7 @@ use Drupal\Tests\UnitTestCase;
  *
  * @covers \Drupal\decoupled_settings\SettingsMerger
  */
+#[Group('decoupled_settings')]
 class SettingsMergerTest extends UnitTestCase {
 
   /**
@@ -93,6 +96,7 @@ class SettingsMergerTest extends UnitTestCase {
    *
    * @dataProvider providerEmptyValues
    */
+  #[DataProvider('providerEmptyValues')]
   public function testOverriddenToEmptyIsServed(mixed $value): void {
     $resolved = $this->merger->merge('system.site', $this->global, [
       'system.site:name' => $value,

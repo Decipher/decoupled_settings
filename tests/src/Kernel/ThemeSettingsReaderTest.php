@@ -6,6 +6,8 @@ namespace Drupal\Tests\decoupled_settings\Kernel;
 
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests reading theme settings through core's own resolution.
@@ -17,6 +19,8 @@ use Drupal\KernelTests\KernelTestBase;
  *
  * @covers \Drupal\decoupled_settings\ThemeSettingsReader
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class ThemeSettingsReaderTest extends KernelTestBase {
 
   /**
@@ -104,17 +108,19 @@ class ThemeSettingsReaderTest extends KernelTestBase {
    * A second theme resolves its own settings, matching core exactly.
    *
    * The reader must not be fixed to the active theme. Each theme's logo
-   * resolves to that theme's own file.
+   * resolves to that theme's own file. Starterkit is the second theme because
+   * core ships it, with its own logo, on Drupal 10, 11 and 12. Olivero is
+   * gone from core in Drupal 12.
    */
   public function testSecondThemeResolvesItsOwnSettings(): void {
-    $this->container->get('theme_installer')->install(['olivero']);
+    $this->container->get('theme_installer')->install(['starterkit_theme']);
 
     $stark = $this->reader->read('stark.settings', new CacheableMetadata());
-    $olivero = $this->reader->read('olivero.settings', new CacheableMetadata());
+    $starterkit = $this->reader->read('starterkit_theme.settings', new CacheableMetadata());
 
     $this->assertNotSame(
       $stark['logo']['url'],
-      $olivero['logo']['url'],
+      $starterkit['logo']['url'],
       'Each theme resolves its own logo.'
     );
 
@@ -129,15 +135,15 @@ class ThemeSettingsReaderTest extends KernelTestBase {
       if (!method_exists($provider, 'getSetting')) {
         $this->fail('The theme settings provider lost its getter.');
       }
-      $expected = $provider->getSetting('', 'olivero');
+      $expected = $provider->getSetting('', 'starterkit_theme');
     }
     else {
       // @phpstan-ignore-next-line Deprecated on 11.3, required below it.
-      $expected = theme_get_setting('', 'olivero');
+      $expected = theme_get_setting('', 'starterkit_theme');
     }
     $this->assertSame(
       $expected,
-      $olivero,
+      $starterkit,
       'The reader matches core resolution for a theme that is not active.'
     );
   }

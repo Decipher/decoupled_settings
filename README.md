@@ -29,10 +29,16 @@ Submit bug reports and feature suggestions, or track changes in the
 ## Requirements
 
 - PHP 8.3 or later
-- Drupal 10.3 or 11
+- Drupal 10.3, 11 or 12
 - JSON:API (Drupal core)
 - [Consumers](https://www.drupal.org/project/consumers)
 - [JSON:API Resources](https://www.drupal.org/project/jsonapi_resources)
+
+Consumers and JSON:API Resources have no release that declares Drupal 12
+support yet. Until they do, a Drupal 12 site needs the
+[Drupal Lenient](https://github.com/mglaman/composer-drupal-lenient) Composer
+plugin to install them, and the Consumers fix from
+https://www.drupal.org/i/3592591.
 
 ## Installation
 

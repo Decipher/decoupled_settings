@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+- Drupal 12 support. Its hooks are now methods on a class with the `Hook`
+  attribute, and the functions in `decoupled_settings.module` call them on
+  Drupal 10 and 11.0. The tests carry PHPUnit attributes as well as their
+  doc-comment annotations, so Drupal 10, 11 and 12 all run them.
+
 ## 1.0.0-beta2 (2026-08-26)
 
 ### Security

@@ -14,6 +14,8 @@ use Drupal\simple_oauth\Entity\Oauth2Scope;
 use Drupal\simple_oauth\Oauth2ScopeInterface;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Pins the Simple OAuth interop the README relies on.
@@ -25,6 +27,8 @@ use Drupal\user\Entity\User;
  *
  * @group decoupled_settings
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class JsonApiSettingsResourceSimpleOauthTest extends BrowserTestBase {
 
   use SimpleOauthTestTrait;

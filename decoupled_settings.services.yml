@@ -23,6 +23,8 @@ services:
     tags:
       - { name: page_cache_request_policy }
 
+  # Drupal 10 does not discover hook classes. The legacy functions in the
+  # .module file call this service there.
   Drupal\decoupled_settings\Hook\DecoupledSettingsHooks:
     class: Drupal\decoupled_settings\Hook\DecoupledSettingsHooks
     autowire: true

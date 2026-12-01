@@ -30,11 +30,22 @@
         }
     },
     "extra": {
+        "drupal-lenient": {
+            "allowed-list": [
+                "drupal/consumers",
+                "drupal/jsonapi_resources",
+                "drupal/simple_oauth"
+            ]
+        },
         "eddy": {
             "drupal-version": "11",
             "version": "5.3.3"
         },
         "phpcodesniffer-search-depth": 10,
-        "patches": {}
+        "patches": {
+            "drupal/consumers": {
+                "Drupal 12: ConsumerListBuilder::getOperations() signature, https://www.drupal.org/i/3592591": "patches/consumers-3592591-get-operations.patch"
+            }
+        }
     }
 }

@@ -10,6 +10,9 @@ use Drupal\decoupled_settings\SettingsResolver;
 use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the settings resource behind a language path prefix.
@@ -21,6 +24,8 @@ use Drupal\user\RoleInterface;
  *
  * @group decoupled_settings
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class JsonApiSettingsResourceLanguagePrefixTest extends BrowserTestBase {
 
   /**
@@ -89,6 +94,7 @@ class JsonApiSettingsResourceLanguagePrefixTest extends BrowserTestBase {
    *
    * @dataProvider providerPaths
    */
+  #[DataProvider('providerPaths')]
   public function testHeaderRequestDoesNotPoisonSharedCache(string $path): void {
     $identified = $this->fetch($path, ['X-Consumer-ID' => 'consumer_a']);
     $this->assertSame('consumer_a', $identified['data']['attributes']['consumer']);

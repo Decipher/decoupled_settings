@@ -10,6 +10,8 @@ use Drupal\decoupled_settings\Form\ConsumerOverridesForm;
 use Drupal\decoupled_settings\Form\SettingsForm;
 use Drupal\decoupled_settings\SettingsResolver;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the form logic in process.
@@ -24,6 +26,8 @@ use Drupal\KernelTests\KernelTestBase;
  * @covers \Drupal\decoupled_settings\Form\SettingsForm
  * @covers \Drupal\decoupled_settings\Form\ConsumerOverridesForm
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class FormLogicTest extends KernelTestBase {
 
   /**

@@ -91,9 +91,9 @@ return RectorConfig::configure()
     // Strips the drupalCreateUser() narrowing that Drupal 10's User|false
     // return type requires. Redundant on 11, load-bearing on 10.
     RemoveDeadInstanceOfAssertRector::class,
-    // PHPUnit attributes do not exist in the PHPUnit 10 that Drupal 10 ships,
-    // so a converted test runs with no group. Keep the doc-comment
-    // annotations, which both majors understand.
+    // These rules swap the doc-comment annotations for attributes. Drupal 10
+    // runs PHPUnit 9.6, which reads only the annotations, and Drupal 12 runs
+    // PHPUnit 12, which reads only the attributes. The tests keep both forms.
     PhpUnitAddRunTestsInSeparateProcessesAttributeRector::class,
     PhpUnitTestAnnotationToAttributeRector::class,
     // Directories to skip.
