@@ -10,6 +10,7 @@ use Drupal\Core\Config\ImmutableConfig;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\decoupled_settings\ThemeSettingsReader;
 use Drupal\Tests\UnitTestCase;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests the parts of the theme settings reader that need no Drupal bootstrap.
@@ -21,6 +22,7 @@ use Drupal\Tests\UnitTestCase;
  *
  * @covers \Drupal\decoupled_settings\ThemeSettingsReader
  */
+#[Group('decoupled_settings')]
 class ThemeSettingsReaderTest extends UnitTestCase {
 
   /**

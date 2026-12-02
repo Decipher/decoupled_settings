@@ -8,6 +8,8 @@ use Drupal\decoupled_settings\PageCache\DenyOnConsumerHeader;
 use Drupal\Core\PageCache\RequestPolicyInterface;
 use Drupal\Tests\UnitTestCase;
 use Symfony\Component\HttpFoundation\Request;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests the page cache policy for header-identified consumers.
@@ -16,6 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * @covers \Drupal\decoupled_settings\PageCache\DenyOnConsumerHeader
  */
+#[Group('decoupled_settings')]
 class DenyOnConsumerHeaderTest extends UnitTestCase {
 
   /**
@@ -40,6 +43,7 @@ class DenyOnConsumerHeaderTest extends UnitTestCase {
    *
    * @dataProvider providerSettingsPaths
    */
+  #[DataProvider('providerSettingsPaths')]
   public function testDeniesTheHeaderOnEverySpellingOfThePath(string $path): void {
     $policy = new DenyOnConsumerHeader();
 
