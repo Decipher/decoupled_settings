@@ -35,10 +35,13 @@ Submit bug reports and feature suggestions, or track changes in the
 - [JSON:API Resources](https://www.drupal.org/project/jsonapi_resources)
 
 Consumers and JSON:API Resources have no release that declares Drupal 12
-support yet. Until they do, a Drupal 12 site needs the
-[Drupal Lenient](https://github.com/mglaman/composer-drupal-lenient) Composer
-plugin to install them, and the Consumers fix from
-https://www.drupal.org/i/3592591.
+support yet. Until they do, a Drupal 12 site needs:
+
+- The [Drupal Lenient](https://github.com/mglaman/composer-drupal-lenient)
+  Composer plugin, so that Composer installs them.
+- `^12` in the `core_version_requirement` of both modules. The plugin does not
+  change it, and Drupal does not enable a module without it.
+- The Consumers fix from https://www.drupal.org/i/3592591.
 
 ## Installation
 
