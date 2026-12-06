@@ -43,6 +43,15 @@ support yet. Until they do, a Drupal 12 site needs:
   change it, and Drupal does not enable a module without it.
 - The Consumers fix from https://www.drupal.org/i/3592591.
 
+The development build makes the last two changes itself. To build it on
+Drupal 12, install the plugin globally first:
+
+```bash
+composer global config --no-plugins allow-plugins.mglaman/composer-drupal-lenient true
+composer global require mglaman/composer-drupal-lenient
+DRUPAL_VERSION=12 make build
+```
+
 ## Installation
 
 1. Download and install via Composer:
