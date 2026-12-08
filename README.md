@@ -41,7 +41,7 @@ support yet. Until they do, a Drupal 12 site needs:
   Composer plugin, so that Composer installs them.
 - `^12` in the `core_version_requirement` of both modules. The plugin does not
   change it, and Drupal does not enable a module without it.
-- The Consumers fix from https://www.drupal.org/i/3592591.
+- The Consumers fix from https://git.drupalcode.org/project/consumers/-/work_items/3596612.
 
 The development build makes the last two changes itself. To build it on
 Drupal 12, install the plugin globally first:
