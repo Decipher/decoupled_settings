@@ -1,7 +1,7 @@
 {
     "patches": {
         "drupal/consumers": {
-            "Drupal 12 compatibility fixes, https://git.drupalcode.org/project/consumers/-/work_items/3596612": "https://git.drupalcode.org/project/consumers/-/compare/8.x-1.24...6f094c1090eaa671bbc837959c9820b1553b1cd5?format=diff"
+            "Drupal 12: ConsumerListBuilder::getOperations() signature, https://git.drupalcode.org/project/consumers/-/work_items/3592591": "https://git.drupalcode.org/project/consumers/-/compare/8.x-1.24...fa1a463946061b61d2e661fe99c9f88e45b9976e?format=diff"
         }
     }
 }

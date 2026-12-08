@@ -39,7 +39,7 @@ variables:
 
 # Consumers 1.24 is a fatal error on Drupal 12: its list builder misses the
 # cacheability parameter of getOperations(). Patch it for the next major jobs
-# until a release includes https://git.drupalcode.org/project/consumers/-/work_items/3596612.
+# until a release includes https://git.drupalcode.org/project/consumers/-/work_items/3592591.
 composer (next major):
   variables:
     _COMPOSER_PATCHES_FILE: composer.patches.next-major.json
