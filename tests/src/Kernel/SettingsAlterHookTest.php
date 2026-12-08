@@ -8,6 +8,8 @@ use Drupal\consumers\Entity\Consumer;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\decoupled_settings\SettingsResolver;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests settings contributed through the alter hook.
@@ -20,6 +22,8 @@ use Drupal\KernelTests\KernelTestBase;
  *
  * @covers \Drupal\decoupled_settings\SettingsResolver
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class SettingsAlterHookTest extends KernelTestBase {
 
   /**

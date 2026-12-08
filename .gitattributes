@@ -9,6 +9,7 @@ CLAUDE.md          export-ignore
 .editorconfig      export-ignore
 .gitattributes     export-ignore
 .github            export-ignore
+.gitlab-ci         export-ignore
 .gitignore         export-ignore
 .skip_npm_build    export-ignore
 Makefile           export-ignore

@@ -8,6 +8,8 @@ use Drupal\consumers\Entity\Consumer;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\decoupled_settings\SettingsResolver;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests settings resolution against real config.
@@ -20,6 +22,8 @@ use Drupal\KernelTests\KernelTestBase;
  *
  * @covers \Drupal\decoupled_settings\SettingsResolver
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class SettingsResolverTest extends KernelTestBase {
 
   /**

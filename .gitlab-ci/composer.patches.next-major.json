@@ -1,0 +1,7 @@
+{
+    "patches": {
+        "drupal/consumers": {
+            "Drupal 12: ConsumerListBuilder::getOperations() signature, https://git.drupalcode.org/project/consumers/-/work_items/3592591": "https://git.drupalcode.org/project/consumers/-/compare/8.x-1.24...fa1a463946061b61d2e661fe99c9f88e45b9976e?format=diff"
+        }
+    }
+}

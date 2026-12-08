@@ -57,4 +57,13 @@ parameters:
         - '#^Attribute class PHPUnit\\Framework\\Attributes\\.+ does not exist\.$#'
       reportUnmatched: false
 
+    -
+      # Drupal 10 has no Hook attribute. PHP ignores an attribute class it
+      # cannot load, and the LegacyHook functions run the hooks there instead.
+      # phpstan-drupal ignores LegacyHook the same way.
+      message: '#^Attribute class Drupal\\Core\\Hook\\Attribute\\Hook does not exist\.$#'
+      identifier: attribute.notFound
+      path: '*/src/Hook/DecoupledSettingsHooks.php'
+      reportUnmatched: false
+
   reportUnmatchedIgnoredErrors: false

@@ -9,6 +9,8 @@ use Drupal\decoupled_settings\SettingsResolver;
 use Drupal\Tests\block\Traits\BlockCreationTrait;
 use Drupal\Tests\BrowserTestBase;
 use Drupal\user\UserInterface;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the exposure list form and the per-consumer override form.
@@ -18,6 +20,8 @@ use Drupal\user\UserInterface;
  * @covers \Drupal\decoupled_settings\Form\SettingsForm
  * @covers \Drupal\decoupled_settings\Form\ConsumerOverridesForm
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class AdminUiTest extends BrowserTestBase {
 
   use BlockCreationTrait;
@@ -217,8 +221,11 @@ class AdminUiTest extends BrowserTestBase {
     $this->assertSession()->pageTextContains('Overrides');
 
     // Find the column by its header, not by position: the list builder
-    // appends its operations column after the altered ones.
-    $headers = $this->xpath('//table//th');
+    // appends its operations column after the altered ones. Mink's finder
+    // is used directly: xpath() is deprecated from Drupal 11.5, and its
+    // replacement does not exist before then.
+    $page = $this->getSession()->getPage();
+    $headers = $page->findAll('xpath', '//table//th');
     $index = NULL;
     foreach ($headers as $i => $header) {
       if (trim($header->getText()) === 'Overrides') {
@@ -227,7 +234,7 @@ class AdminUiTest extends BrowserTestBase {
     }
     $this->assertNotNull($index, 'The overrides column is present.');
 
-    $cell = $this->xpath('//tr[contains(., "counted_consumer")]//td[' . $index . ']');
+    $cell = $page->findAll('xpath', '//tr[contains(., "counted_consumer")]//td[' . $index . ']');
     $this->assertCount(1, $cell);
     $this->assertSame('1', trim($cell[0]->getText()));
   }

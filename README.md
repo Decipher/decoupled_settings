@@ -29,10 +29,28 @@ Submit bug reports and feature suggestions, or track changes in the
 ## Requirements
 
 - PHP 8.3 or later
-- Drupal 10.3 or 11
+- Drupal 10.3, 11 or 12
 - JSON:API (Drupal core)
 - [Consumers](https://www.drupal.org/project/consumers)
 - [JSON:API Resources](https://www.drupal.org/project/jsonapi_resources)
+
+Consumers and JSON:API Resources have no release that declares Drupal 12
+support yet. Until they do, a Drupal 12 site needs:
+
+- The [Drupal Lenient](https://github.com/mglaman/composer-drupal-lenient)
+  Composer plugin, so that Composer installs them.
+- `^12` in the `core_version_requirement` of both modules. The plugin does not
+  change it, and Drupal does not enable a module without it.
+- The Consumers fix from https://git.drupalcode.org/project/consumers/-/work_items/3592591.
+
+The development build makes the last two changes itself. To build it on
+Drupal 12, install the plugin globally first:
+
+```bash
+composer global config --no-plugins allow-plugins.mglaman/composer-drupal-lenient true
+composer global require mglaman/composer-drupal-lenient
+DRUPAL_VERSION=12 make build
+```
 
 ## Installation
 

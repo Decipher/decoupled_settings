@@ -10,6 +10,8 @@ use Drupal\consumers\Entity\Consumer;
 use Drupal\decoupled_settings\SettingsResolver;
 use Drupal\language\ConfigurableLanguageManagerInterface;
 use Drupal\language\Entity\ConfigurableLanguage;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Pins how language negotiation and consumer overrides interact.
@@ -21,6 +23,8 @@ use Drupal\language\Entity\ConfigurableLanguage;
  *
  * @group decoupled_settings
  */
+#[Group('decoupled_settings')]
+#[RunTestsInSeparateProcesses]
 class SettingsResolverLanguageTest extends KernelTestBase {
 
   /**
